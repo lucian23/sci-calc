@@ -1,0 +1,4 @@
+let d='';const btns=[['C','√','%','÷'],['7','8','9','×'],['4','5','6','-'],['1','2','3','+'],['sin','cos','.','=']];
+function ev(e){if(e==='C'){d=''}else if(e==='√'){d=Math.sqrt(parseFloat(d)||0).toString()}else if(e==='sin'){d=Math.sin(parseFloat(d)*Math.PI/180).toFixed(8)}else if(e==='cos'){d=Math.cos(parseFloat(d)*Math.PI/180).toFixed(8)}else if(e==='='){try{d=Function('"use strict";return ('+d.replace(/×/g,'*').replace(/÷/g,'/')+')')().toString()}catch{}}else if(e==='%'){d=(parseFloat(d)/100).toString()}else if(e==='×')d+='×';else if(e==='÷')d+='÷';else d+=e;
+document.getElementById('display').value=d||'0'}
+const b=document.getElementById('buttons');btns.flat().forEach(n=>{const btn=document.createElement('button');btn.textContent=n;const cls=n==='C'?'clear':n==='='?'eq':'÷×-+'.includes(n)?'op':'√sincos%'.includes(n)?'func':'num';btn.className=cls;btn.addEventListener('click',()=>ev(n));b.appendChild(btn)});ev('C')
